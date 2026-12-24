@@ -21,6 +21,7 @@ const DATOS = {
   vestimenta: "Formal, en tonos claros. El dorado es bienvenido.",
   regalos: "Tu presencia es el mejor tesoro. Si quieres darle un detalle a Max, en la entrada habrá un cofre para tu sobre.",
   mesa: [],                               // mesa de regalos. Ej: [{ tienda:"Nombre", enlace:"https://..." }]
+  hoja: "https://script.google.com/macros/s/AKfycbwVCkc8g6TQ1xcsX3S03IchxfDkFKQjfh6bhs8f_kfG3PJpPpvr4SCb1kertgKK64o/exec", // guarda las respuestas en la hoja de Google
   whatsapp: "524779205608",                           // con lada, solo números. Ej: 5215512345678
   fotos: "",                              // enlace https de tu álbum compartido
   youtube: "GatDnTaKIww",                 // video de YouTube que suena al abrir
@@ -180,7 +181,7 @@ if(personas.length)$('#quienes').onclick=v=>{const b=v.target.closest('button');
 $('#ok').onclick=()=>{const m=$('#msj').value.trim();let t,hay=va;
 if(personas.length){const bs=[...$('#quienes').children],f=s=>personas.filter((_,i)=>(bs[i].getAttribute('aria-pressed')=='true')==s).map(p=>p.nombre).join(', '),si=f(true),no=f(false);hay=!!si;t=(si?'Sí vamos al primer año de '+D.nombre+': '+si+'.':'')+(no?(si?' ':'')+'No podrán ir: '+no+'.':'')}
 else{const n=$('#pases [aria-pressed=true]').textContent;t=va?`Confirmo mi asistencia al primer año de ${D.nombre}: ${n} ${n==1?'lugar':'lugares'}.`:`No podré ir al primer año de ${D.nombre}.`}
-if(hay)fiesta(5);$('#aviso').textContent='Envía el mensaje en WhatsApp para confirmar.';open(`https://wa.me/${D.whatsapp}?text=`+encodeURIComponent((invitado?'Soy '+invitado+'. ':'')+t+(m?' '+m:'')),'_blank')};
+if(hay)fiesta(5);$('#aviso').textContent='Envía el mensaje en WhatsApp para confirmar.';if(personas.length&&D.hoja){const bs=[...$('#quienes').children];$('#aviso').textContent='Guardando tu respuesta…';fetch(D.hoja,{method:'POST',keepalive:true,body:JSON.stringify({accion:'confirmar',mensaje:m,respuestas:personas.map((p,i)=>({id:p.id,estado:bs[i].getAttribute('aria-pressed')=='true'?'si':'no'}))})}).then(r=>r.json()).then(r=>{if(!r.ok)throw 0;$('#aviso').textContent='¡Listo! Tu respuesta quedó guardada.'}).catch(()=>{$('#aviso').textContent='No pudimos guardar tu respuesta. Envía el mensaje en WhatsApp para confirmar.'})}open(`https://wa.me/${D.whatsapp}?text=`+encodeURIComponent((invitado?'Soy '+invitado+'. ':'')+t+(m?' '+m:'')),'_blank')};
 /* Panel de anfitriones, dentro de la misma página */
 const hayLista=()=>{try{return !!localStorage.getItem('invitados-max')}catch{return false}};
 let volver=null;const cierraPanel=()=>{$('#panel').hidden=true;$('#panel iframe').removeAttribute('src');document.body.classList.toggle('cerrado',!!$('#abrir'));if($('#atajo'))$('#atajo').hidden=!hayLista();if(volver&&volver.isConnected)volver.focus()};
