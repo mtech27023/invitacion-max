@@ -200,14 +200,14 @@ const au=new Audio(D.musica);au.loop=true;au.preload='auto';let ctx,reloj,espera
 au.addEventListener('error',()=>sinArchivo=true);
 if(D.youtube&&location.protocol.startsWith('http')){
 window.onYouTubeIframeAPIReady=()=>{yt=new YT.Player('yt',{videoId:D.youtube,playerVars:{playsinline:1,rel:0,origin:location.origin},events:{
-onReady:()=>ytListo=true,
+onReady:()=>{ytListo=true;if(suena&&modo!='archivo')alterna()},
 onError:()=>{ytListo=false;if(suena&&modo=='youtube')arpa()},
 onStateChange:s=>{if(s.data==1){clearTimeout(espera);clearInterval(reloj);au.pause();modo='youtube';suena=true;boton()}else if(s.data==2&&modo=='youtube'){suena=false;boton()}else if(s.data==0&&modo=='youtube'&&suena)yt.playVideo()}}})};
 const g=document.createElement('script');g.src='https://www.youtube.com/iframe_api';document.head.append(g)}else if(D.youtube)$('#cancion').innerHTML='<h2>Su canción</h2><a class="btn" target="_blank" rel="noopener" href="https://www.youtube.com/watch?v='+encodeURIComponent(D.youtube)+'">Escuchar en YouTube</a>';
 const nota=()=>{const g=[0,2,4,7,9,12,14,16],f=196*2**(g[Math.random()*8|0]/12);[1,2].forEach(k=>{const o=ctx.createOscillator(),v=ctx.createGain();o.type='triangle';o.frequency.value=f*k;v.gain.setValueAtTime(.09/k/k,ctx.currentTime);v.gain.exponentialRampToValueAtTime(.0005,ctx.currentTime+2.2);o.connect(v).connect(ctx.destination);o.start();o.stop(ctx.currentTime+2.3)})};
 const arpa=()=>{modo='arpa';ctx.resume();clearInterval(reloj);nota();reloj=setInterval(nota,480)};
 const boton=()=>{$('#sonido').textContent=suena?'❚❚':'▶';$('#sonido').setAttribute('aria-label',suena?'Pausar música':'Reproducir música')};
-const alterna=()=>{if(ytListo){modo='youtube';yt.playVideo();clearTimeout(espera);espera=setTimeout(()=>{if(suena&&yt.getPlayerState()!=1&&yt.getPlayerState()!=3)arpa()},5000)}else arpa()};
+const alterna=()=>{if(ytListo){modo='youtube';yt.playVideo();clearTimeout(espera);espera=setTimeout(()=>{if(suena&&yt.getPlayerState()!=1&&yt.getPlayerState()!=3)arpa()},5000)}else if(D.youtube&&location.protocol.startsWith('http')&&modo!='arpa'){clearTimeout(espera);espera=setTimeout(()=>{if(suena&&!ytListo)arpa()},7000)}else arpa()};
 const toca=()=>{suena=true;boton();if(sinArchivo)return alterna();au.play().then(()=>{modo='archivo';const c=$('#cancion');if(c)c.hidden=true}).catch(()=>{if(suena)alterna()})};
 const pausa=()=>{suena=false;clearTimeout(espera);au.pause();clearInterval(reloj);if(ytListo)yt.pauseVideo();boton()};
 $('#sonido').onclick=()=>suena?pausa():toca();
