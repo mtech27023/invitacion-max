@@ -224,8 +224,8 @@ const arpa=()=>{modo='arpa';ctx.resume();clearInterval(reloj);nota();reloj=setIn
 const boton=()=>{$('#sonido').textContent=suena?'❚❚':'▶';$('#sonido').setAttribute('aria-label',suena?'Pausar música':'Reproducir música')};
 /* Muchos celulares no dejan que YouTube suene solo: si se bloquea, se muestra el video para tocarlo. */
 const pide=v=>{const c=$('.video');if(c)c.classList.toggle('pide',v)};
-const revisaYT=()=>{if(!suena||modo!='youtube')return;const e=yt.getPlayerState();if(e==1)return;if(e==3&&++intentos<8||$('#abrir'))return void(espera=setTimeout(revisaYT,500));bloqueada=true;suena=false;boton();pide(true)};let intentos=0;
-const alterna=()=>{clearTimeout(espera);if(ytListo){modo='youtube';yt.playVideo();intentos=0;espera=setTimeout(revisaYT,bloqueada?300:1800)}else if(D.youtube&&location.protocol.startsWith('http')&&modo!='arpa'){espera=setTimeout(()=>{if(suena&&!ytListo)arpa()},9000)}else arpa()};
+const revisaYT=()=>{if(!suena||modo!='youtube')return;const e=yt.getPlayerState();if(e==1)return;intentos+=e==3?1:4;if(intentos<16||$('#abrir'))return void(espera=setTimeout(revisaYT,500));bloqueada=true;suena=false;boton();pide(true)};let intentos=0;
+const alterna=()=>{clearTimeout(espera);if(ytListo){modo='youtube';yt.playVideo();intentos=0;espera=setTimeout(revisaYT,bloqueada?300:1200)}else if(D.youtube&&location.protocol.startsWith('http')&&modo!='arpa'){espera=setTimeout(()=>{if(suena&&!ytListo)arpa()},9000)}else arpa()};
 const toca=()=>{suena=true;boton();if(sinArchivo)return alterna();au.play().then(()=>{modo='archivo';const c=$('#cancion');if(c)c.hidden=true}).catch(()=>{if(suena)alterna()})};
 const pausa=()=>{suena=false;pide(false);clearTimeout(espera);au.pause();clearInterval(reloj);if(ytListo)yt.pauseVideo();boton()};
 if($('#luego'))$('#luego').onclick=()=>pide(false);
