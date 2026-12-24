@@ -56,6 +56,7 @@ label{display:block;margin-top:20px}#aviso{color:var(--barro);min-height:28px}
 #cofre{display:block;width:min(100%,270px);margin:14px auto 0;border:0;padding:0;background:none;cursor:pointer}#cofre:focus-visible{outline:3px solid var(--oro);outline-offset:4px}#cofreTxt{color:var(--barro);margin-bottom:12px}
 #tapa{transform-origin:150px 60px;transition:transform .5s ease-out}.abierto #tapa{transform:translateY(-16px) scaleY(.42)}#brillo{opacity:0;transition:opacity .4s}.abierto #brillo{opacity:1}
 .sobrecito{position:fixed;width:46px;z-index:4;pointer-events:none}
+#qr{width:230px;margin:20px auto 10px;padding:14px;background:#fff;border:5px solid var(--oro);border-radius:6px}#clave{font-size:20px;letter-spacing:.12em;color:var(--oro2)}
 /* Movimiento, foto y pastel */
 [hidden]{display:none!important}
 .p1,.p2{transform-origin:0 -78px;animation:paso .85s ease-in-out infinite alternate}.p2{animation-name:paso2}@keyframes paso{from{transform:rotate(9deg)}to{transform:rotate(-13deg)}}@keyframes paso2{from{transform:rotate(-9deg)}to{transform:rotate(12deg)}}
@@ -102,7 +103,7 @@ label{display:block;margin-top:20px}#aviso{color:var(--barro);min-height:28px}
 .abre .solapa{transform:rotateX(180deg);z-index:0}.abre .sello{transform:translate(-50%,-50%) scale(1.7) rotate(25deg);opacity:0;animation:none}.abre .carta{transform:translateY(-62%)}.abre .luz{transform:translate(-50%,-50%) scale(1)}.abre .para,.abre .toca{opacity:0}.abre#abrir{opacity:0;pointer-events:none}
 #abrir button:focus-visible{outline:3px solid #fff;outline-offset:3px}
 @media(prefers-reduced-motion:reduce){*{animation:none!important;transition-duration:.01s!important}}
-</style></head><body class="cerrado">
+</style><script defer src="https://cdn.jsdelivr.net/npm/qrcode-generator@1.4.4/qrcode.js" integrity="sha384-8FWZA6BGMXhsfO+BLtrJK0We6gg5o1JyO8xQm6peWDEUs17ACA5ziE/NIAkl9z2k" crossorigin="anonymous"></script></head><body class="cerrado">
 <div id="abrir"><div class="friso" id="f1" aria-hidden="true"></div><div class="medio"><div class="cabeza"><div id="medallon"></div><div class="para" id="para"></div></div>
 <button id="sobre" aria-label="Abrir la invitación"><span class="dentro"></span><span class="carta">Mi bautizo</span>
 <span class="bolsa"><svg viewBox="0 0 284 200"><path d="M0 6V194Q0 200 6 200H278Q284 200 284 194V6L142 118Z" fill="#f3e3c1"/><path d="M0 198L112 94Q142 74 172 94L284 198" fill="#f9edd3" stroke="#d3b67f" stroke-width="2"/><path d="M14 199L118 103Q142 87 166 103L270 199" fill="none" stroke="#c8973a" stroke-width="2" stroke-dasharray="9 4 3 4"/></svg></span>
@@ -114,7 +115,7 @@ label{display:block;margin-top:20px}#aviso{color:var(--barro);min-height:28px}
 <script>
 const $=s=>document.querySelector(s),D=DATOS,q=new URLSearchParams(location.search);
 const esc=s=>String(s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
-const invitado=q.get('para')||'',pases=Math.min(12,Math.max(1,parseInt(q.get('pases'))||2)),F=new Date(D.fecha);
+const codigo=/^[A-Z2-9]{10}$/.test(q.get('id')||'')?q.get('id'):'';const invitado=q.get('para')||'',pases=Math.min(12,Math.max(1,parseInt(q.get('pases'))||2)),F=new Date(D.fecha);
 const fechaTxt=F.toLocaleDateString('es-MX',{weekday:'long',day:'numeric',month:'long',year:'numeric'});
 const foto=(n,t,c='')=>`<img class="foto ${c}" src="imagenes/${n}.webp" width="864" height="1152" alt="${t}">`;
 $('#para').innerHTML=invitado?`Para<b>${esc(invitado)}</b>`:`<b>${esc(D.nombre)}</b>te espera`;
@@ -167,12 +168,12 @@ ${foto('ventana','El osito y el pegaso bebé miran las estrellas desde una venta
 <section id="regalos"><h2>Lluvia de sobres</h2><p>${e(D.regalos)}</p><button id="cofre" aria-label="Abrir el cofre de los sobres">${cofre}</button><p id="cofreTxt" role="status">Toca el cofre</p>${D.mesa.filter(m=>/^https:\/\//.test(m.enlace)).map(m=>`<a class="btn" target="_blank" rel="noopener" href="${e(m.enlace)}">Mesa de regalos: ${e(m.tienda)}</a>`).join('')}</section><section class="noche" id="album"><h2>El álbum de la leyenda</h2><p>¿Capturaste un momento de la fiesta? Comparte tus fotos y videos para que ${e(D.nombre)} los vea cuando crezca.</p><p style="margin-top:16px"><button class="btn" id="subir">Subir mis fotos</button></p><p id="avisoFotos" role="status"></p></section><div class="friso banda" aria-hidden="true">${friso(HAZ[1][1]()+olivo(405),`<g transform="translate(420 0)">${HAZ[4][1]()}</g>`+olivo(812))}</div>${foto('luna','El osito y el pegaso bebé duermen sobre una luna','suave')}
 <section id="confirma"><h2>${invitado?e(invitado)+', ¿vienes?':'¿Vienes?'}</h2>${q.get('pases')?`<p class="boleto">${pases==1?'1 lugar reservado':pases+' lugares reservados'} a tu nombre</p>`:''}<div id="asiste"><button class="btn" aria-pressed="true">Sí, ahí estaré</button><button class="btn" aria-pressed="false">No podré ir</button></div>
 <div id="zona"><label>¿Cuántos lugares?</label><div id="pases">${Array.from({length:pases},(_,i)=>`<button class="btn" aria-pressed="${i==pases-1}">${i+1}</button>`).join('')}</div></div>
-<label for="msj">Un mensaje para ${e(D.nombre)} (opcional)</label><textarea id="msj" maxlength="400"></textarea><button class="btn fuerte" id="ok">Confirmar por WhatsApp</button><p id="aviso" role="status"></p></section><div class="greca"></div>
+<label for="msj">Un mensaje para ${e(D.nombre)} (opcional)</label><textarea id="msj" maxlength="400"></textarea><button class="btn fuerte" id="ok">Confirmar por WhatsApp</button><p id="aviso" role="status"></p></section>${codigo?`<section class="noche" id="pase"><h2>Tu pase al Olimpo</h2><p>${e(invitado)}, ${pases==1?'1 lugar':pases+' lugares'}</p><div id="qr"></div><p id="clave">${codigo}</p><p>Guárdalo en una captura y muéstralo en la entrada. Es solo para ti.</p></section>`:''}<div class="greca"></div>
 <section class="noche"><h1>${e(D.nombre)}</h1><p>Gracias por ser parte de su leyenda</p></section><div class="friso banda" aria-hidden="true">${friso(HAZ[3][1]()+olivo(400),`<g transform="translate(420 0)">${HAZ[1][1]()}</g>`+olivo(812))}</div>`;
 const elige=(id,f)=>$(id).onclick=v=>{const b=v.target.closest('button');if(!b)return;$(id).querySelectorAll('button').forEach(x=>x.setAttribute('aria-pressed',x==b));f&&f([...$(id).children].indexOf(b))};
 let va=true;elige('#asiste',i=>{va=!i;$('#zona').hidden=!va});elige('#pases');
 $('#ok').onclick=()=>{const n=$('#pases [aria-pressed=true]').textContent,m=$('#msj').value.trim();
-if(va)fiesta(5);$('#aviso').textContent=D.whatsapp?'Envía el mensaje en WhatsApp para confirmar.':'Elige en WhatsApp a quien te invitó y envía el mensaje.';open(`https://wa.me/${D.whatsapp}?text=`+encodeURIComponent(`${invitado?'Soy '+invitado+'. ':''}${va?`Confirmo mi asistencia al primer año de ${D.nombre}: ${n} ${n==1?'lugar':'lugares'}.`:`No podré ir al primer año de ${D.nombre}.`}${m?' '+m:''}`),'_blank')};
+if(va)fiesta(5);$('#aviso').textContent=D.whatsapp?'Envía el mensaje en WhatsApp para confirmar.':'Elige en WhatsApp a quien te invitó y envía el mensaje.';open(`https://wa.me/${D.whatsapp}?text=`+encodeURIComponent(`${invitado?'Soy '+invitado+'. ':''}${va?`Confirmo mi asistencia al primer año de ${D.nombre}: ${n} ${n==1?'lugar':'lugares'}.`:`No podré ir al primer año de ${D.nombre}.`}${m?' '+m:''}${codigo?' Código: '+codigo:''}`),'_blank')};
 $('#subir').onclick=()=>{if(/^https:\/\//.test(D.fotos))open(D.fotos,'_blank','noopener');else $('#avisoFotos').textContent='El álbum se abrirá muy pronto. ¡Guarda tus mejores fotos!'};
 /* ---- Fuegos artificiales ---- */
 const lienzo=$('#fuegos'),pin=lienzo.getContext('2d'),calma=matchMedia('(prefers-reduced-motion:reduce)').matches;let part=[],corre=false,antes=0;
@@ -192,6 +193,7 @@ document.querySelectorAll('.banda').forEach(f=>f.onclick=v=>{estalla(v.clientX,v
 document.querySelectorAll('.noche').forEach(s=>s.addEventListener('click',v=>{if(!v.target.closest('button,a'))estalla(v.clientX,v.clientY)}));
 const ojo=new IntersectionObserver(l=>l.forEach(x=>x.target.classList.toggle('quieta',!x.isIntersecting)));document.querySelectorAll('.banda').forEach(b=>ojo.observe(b));
 const una=new IntersectionObserver(l=>l.forEach(x=>{if(x.isIntersecting&&!$('#abrir')){una.unobserve(x.target);fiesta(4)}}),{threshold:.6});una.observe($('#cuenta'));una.observe($('#m').lastElementChild.previousElementSibling);
+const pintaQR=()=>{if(!codigo||!window.qrcode)return;const k=qrcode(0,'M');k.addData('PASE-MAX:'+codigo);k.make();$('#qr').innerHTML=k.createSvgTag({cellSize:4,margin:0,scalable:true})};document.addEventListener('DOMContentLoaded',pintaQR);
 const tic=()=>{const s=Math.max(0,Math.floor((F-Date.now())/1000));$('#cuenta').innerHTML=[[s/86400,'días'],[s/3600%24,'horas'],[s/60%60,'min'],[s%60,'seg']].map(a=>`<div><b>${Math.floor(a[0])}</b>${a[1]}</div>`).join('')};tic();setInterval(tic,1000);
 $('#cal').onclick=()=>{const z=d=>d.toISOString().replace(/[-:]|\.\d+/g,''),t=s=>String(s).replace(/[\\,;]/g,'\\$&'),l=D.lugares[0];
 const a=document.createElement('a');a.href=URL.createObjectURL(new Blob([['BEGIN:VCALENDAR','VERSION:2.0','PRODID:-//Invitacion//ES','BEGIN:VEVENT','UID:heroe-'+z(F),'DTSTAMP:'+z(new Date()),...(l.hora?['DTSTART:'+z(F),'DTEND:'+z(new Date(+F+216e5))]:['DTSTART;VALUE=DATE:'+D.fecha.slice(0,10).replace(/-/g,'')]),'SUMMARY:'+t(D.evento+': '+D.nombre),'LOCATION:'+t([l.nombre,l.direccion].filter(Boolean).join(', ')),'END:VEVENT','END:VCALENDAR'].join('\r\n')],{type:'text/calendar'}));a.download='invitacion.ics';a.click()};
