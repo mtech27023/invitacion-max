@@ -1,0 +1,202 @@
+<!DOCTYPE html>
+<html lang="es"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Max cumple 1 año</title><meta name="robots" content="noindex,nofollow">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link href="https://fonts.googleapis.com/css2?family=Caudex:ital,wght@0,400;0,700;1,400&family=GFS+Didot&display=swap" rel="stylesheet">
+<script>
+/* ====== CAMBIA AQUÍ TUS DATOS ====== */
+const DATOS = {
+  nombre: "Max", apellidos: "",
+  evento: "Mi primer año",
+  foto: "imagenes/max.jpg",               // guarda aquí la foto de Max
+  fecha: "2027-04-09T00:00:00",          // año-mes-díaThora
+  mama: "", papa: "",                     // lo que quede vacío no se muestra
+  lugares: [
+    { que:"La fiesta", hora:"", nombre:"", direccion:"" }
+  ],
+  vestimenta: "Formal, en tonos claros. El dorado es bienvenido.",
+  regalos: "Tu presencia es el mejor tesoro. Si quieres traer un detalle, habrá un cofre para sobres en la entrada.",
+  whatsapp: "",                           // con lada, solo números. Ej: 5215512345678
+  fotos: "",                              // enlace https de tu álbum compartido
+  youtube: "GatDnTaKIww",                 // video de YouTube que suena al abrir
+  musica: "musica.mp3"                    // tu canción, en esta misma carpeta
+};
+/* Invitación personal: index.html?para=Familia López&pases=4 */
+</script>
+<style>
+:root{--mar:#123a56;--mar2:#1f5c7d;--oro:#c8973a;--oro2:#f0d08a;--marmol:#f5e8cd;--tinta:#173247;--barro:#b4552f}
+*{box-sizing:border-box;margin:0}
+body{background:#0c2a40;color:var(--tinta);font:18px/1.6 Caudex,Georgia,serif;text-align:center}
+body.cerrado{overflow:hidden}
+main{max-width:480px;margin:auto;background:var(--marmol);overflow:hidden}
+section{padding:60px 28px}
+h1,h2{font-family:"GFS Didot",Georgia,serif;font-weight:400;line-height:1.15;text-wrap:balance}
+h1{font-size:52px;color:var(--oro2)}h2{font-size:32px;color:var(--mar);margin-bottom:20px}
+svg{display:block;width:100%;height:auto}
+.noche{background:linear-gradient(#0f3049,#1f5c7d);color:#f3f1ec}.noche h2{color:var(--oro2)}
+.greca{height:22px;background:var(--mar) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='28' height='22'%3E%3Cpath d='M0 18h24V4H8v9h9V9h-4' fill='none' stroke='%23f0d08a' stroke-width='2'/%3E%3Cpath d='M24 18h4' stroke='%23f0d08a' stroke-width='2'/%3E%3C/svg%3E")}
+#portada{padding:54px 0 0}#portada p{padding:0 28px}#portada .ap{font-size:22px}#portada .ev{margin-top:18px;font-size:22px;color:var(--oro2)}
+.par{display:grid;grid-template-columns:1fr 1fr;gap:26px 16px}.par small{display:block;color:var(--barro);font-size:16px}
+#cuenta{display:grid;grid-template-columns:repeat(4,1fr);margin:26px 0}#cuenta b{display:block;font:400 38px/1.1 "GFS Didot",serif;color:var(--oro2);font-variant-numeric:tabular-nums}
+.btn{display:inline-block;min-height:46px;padding:10px 20px;margin:5px;border:1px solid var(--oro);border-radius:4px;background:#fff;color:var(--mar);font:inherit;text-decoration:none;cursor:pointer}
+.btn:focus-visible,#abrir:focus-visible{outline:3px solid var(--oro);outline-offset:3px}
+.btn[aria-pressed=true],.btn.fuerte{background:var(--mar);color:#fff}
+.lugar{padding:26px 0;border-top:1px solid #cfc8b8}.lugar h3{font:400 25px "GFS Didot",serif}
+.ruta{list-style:none;padding:0;max-width:280px;margin:auto;text-align:left}.ruta li{border-left:3px solid var(--oro);padding:4px 0 22px 20px}.ruta b{color:var(--barro)}
+textarea{width:100%;height:100px;margin:16px 0;padding:12px;font:inherit;border:1px solid var(--oro);border-radius:4px}
+label{display:block;margin-top:20px}#aviso{color:var(--barro);min-height:28px}
+#sonido{position:fixed;right:18px;bottom:18px;width:52px;height:52px;border-radius:50%;border:2px solid var(--oro2);background:var(--mar);color:#fff;font-size:18px;z-index:5;cursor:pointer}
+.video{aspect-ratio:16/9;min-height:200px;width:100%;border:3px solid var(--oro);background:#0c2a40}.video iframe{display:block;width:100%;height:100%}#cancion{padding-bottom:0}
+/* Movimiento, foto y pastel */
+[hidden]{display:none!important}
+.p1,.p2{transform-origin:0 -78px;animation:paso .85s ease-in-out infinite alternate}.p2{animation-name:paso2}@keyframes paso{from{transform:rotate(9deg)}to{transform:rotate(-13deg)}}@keyframes paso2{from{transform:rotate(-9deg)}to{transform:rotate(12deg)}}
+.brazo{transform-origin:-18px -132px;animation:brazo 1.7s ease-in infinite}@keyframes brazo{0%,45%,100%{transform:rotate(-10deg)}62%{transform:rotate(48deg)}74%{transform:rotate(38deg)}}
+.capa{transform-origin:-12px -136px;animation:capa .85s ease-in-out infinite alternate}@keyframes capa{from{transform:rotate(-2deg)}to{transform:rotate(11deg)}}
+.bestia{animation:bestia 1.7s ease-in-out infinite}@keyframes bestia{0%,100%{transform:translate(0,0)}42%{transform:translate(-13px,-5px)}64%{transform:translate(12px,0)}80%{transform:translate(8px,0)}}
+.cabeza{display:flex;align-items:center;justify-content:center;gap:16px;transition:opacity .4s}.abre .cabeza{opacity:0}
+.medalla{position:relative;display:block;aspect-ratio:1;width:16dvh}#portada .medalla{width:236px;margin:26px auto 4px}
+.medalla svg{position:absolute;inset:0;z-index:1}.corona{animation:gira 40s linear infinite}@keyframes gira{to{transform:rotate(360deg)}}
+.rayos{position:absolute;inset:-22%;border-radius:50%;background:repeating-conic-gradient(#ffe9a877 0 9deg,#ffe9a800 9deg 24deg);-webkit-mask:radial-gradient(#000 45%,transparent 70%);mask:radial-gradient(#000 45%,transparent 70%);animation:gira 26s linear infinite reverse}
+.cara{position:absolute;inset:14%;border-radius:50%;overflow:hidden;z-index:2;background:radial-gradient(#fffaf0,#f0d08a);display:grid;place-items:center;color:var(--mar)}.cara b{font:400 9dvh/1 "GFS Didot",serif}#portada .cara b{font-size:110px}.cara img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+#pastel{display:block;width:min(100%,300px);margin:18px auto 0;border:0;padding:0;background:none;cursor:pointer}#pastel:focus-visible{outline:3px solid var(--oro2);outline-offset:4px}
+#llama{transform-origin:150px 62px;animation:llama .5s ease-in-out infinite alternate}@keyframes llama{from{transform:scale(.94,.92) rotate(-4deg)}to{transform:scale(1.05,1.1) rotate(4deg)}}#humo{opacity:0}.apagada #llama{display:none}.apagada #humo{animation:humo 2.4s ease-out}@keyframes humo{20%{opacity:.8}to{opacity:0;transform:translateY(-26px)}}
+/* Ánfora, franjas y fuegos */
+.banda{height:150px;background:#cd6431}.quieta .cinta,.quieta .cinta *{animation-play-state:paused!important}
+#anfora{display:block;width:min(100%,310px);margin:18px auto 6px;border:0;padding:0;background:none;cursor:pointer}#anfora:focus-visible{outline:3px solid var(--oro);outline-offset:4px}
+#anfora svg{filter:drop-shadow(0 12px 10px #0005)}#hazana{font:400 25px/1.2 "GFS Didot",serif;color:var(--barro)}
+#fuegos{position:fixed;inset:0;width:100%;height:100%;pointer-events:none;z-index:4}
+/* Sobre */
+.foto{display:block;width:100%;height:auto}
+.cielo{margin-top:14px;-webkit-mask:linear-gradient(transparent,#000 9%);mask:linear-gradient(transparent,#000 9%)}
+.suave{-webkit-mask:linear-gradient(transparent,#000 8%,#000 92%,transparent);mask:linear-gradient(transparent,#000 8%,#000 92%,transparent)}
+#abrir{position:fixed;inset:0;margin:auto;width:100%;max-width:480px;background:radial-gradient(circle at 50% 48%,#eda45f,#cd6431 55%,#a9431f);color:#1d1512;z-index:10;overflow:hidden;display:flex;flex-direction:column;transition:opacity .8s 2.3s}
+.friso{flex:0 0 20dvh;overflow:hidden;cursor:pointer;border-block:5px solid #1d1512;box-shadow:inset 0 5px #cd6431,inset 0 7px #1d1512,inset 0 -5px #cd6431,inset 0 -7px #1d1512}
+.cinta{display:flex;height:100%;width:max-content;animation:pasa 38s linear infinite}.cinta svg{height:100%;width:auto;flex:none}#f2 .cinta{animation-direction:reverse}
+@keyframes pasa{to{transform:translateX(-50%)}}
+.mazo{animation:golpe 1.7s ease-in infinite}@keyframes golpe{0%,45%,100%{transform:rotate(-12deg)}62%{transform:rotate(62deg)}72%{transform:rotate(50deg)}}
+.cuello{transform-box:fill-box;transform-origin:100% 100%;animation:cuello 2.1s ease-in-out infinite alternate}@keyframes cuello{from{transform:rotate(-4deg)}to{transform:rotate(5deg)}}
+.pega .mazo{animation-duration:.45s}.pega .lucha{animation:tiembla .15s linear 6}@keyframes tiembla{50%{transform:translate(4px,-3px)}}
+.medio{flex:1;min-height:0;position:relative;display:flex;flex-direction:column;align-items:center;justify-content:space-evenly;z-index:2}
+.para{font-size:19px;line-height:1.3;transition:opacity .4s}.para b{display:block;font:400 38px/1.1 "GFS Didot",serif}
+#sobre{position:relative;width:min(74%,37dvh);aspect-ratio:1.42;border:0;padding:0;background:none;cursor:pointer;font:inherit;perspective:900px;filter:drop-shadow(0 12px 14px #5a1d0a88);transform:translate(var(--px,0),var(--py,0));margin-bottom:9dvh}
+#sobre>*{position:absolute}#sobre svg{position:absolute;inset:0;height:100%}
+.dentro{inset:0;background:#123a56;border-radius:6px}
+.carta{left:6%;right:6%;top:7%;height:84%;background:#fffaf0;border:2px solid var(--oro);border-radius:4px;display:grid;place-content:center;color:var(--mar);font:400 25px/1.2 "GFS Didot",serif;transition:transform 1s .75s cubic-bezier(.3,0,.2,1)}
+.bolsa{inset:0}.solapa{inset:0;transform-origin:top;transition:transform .8s ease-in-out,z-index 0s .4s;z-index:3}
+.sello{left:50%;top:58%;width:27%;aspect-ratio:1;transform:translate(-50%,-50%);z-index:4;transition:.45s;animation:late 1.6s ease-in-out infinite alternate}@keyframes late{to{transform:translate(-50%,-50%) scale(1.09)}}
+.bolsa{z-index:2}.carta{z-index:1}
+.amigo{position:absolute;bottom:-3.5dvh;width:min(39%,23dvh);border:0;padding:0;background:none;cursor:pointer;z-index:5;transform:translate(calc(var(--px,0px)*-1.6),0)}.amigo img{display:block;width:100%;height:auto;animation:f 3s ease-in-out infinite alternate}
+#oso{left:3%}#peg{right:3%}.amigo.salta img{animation:salta .7s}@keyframes salta{40%{transform:translateY(-46px) rotate(-7deg)}70%{transform:translateY(0) scale(1.07,.93)}}
+.toca{align-self:center;margin:12px 0 max(12px,env(safe-area-inset-bottom));background:#1d1512;color:#f6cf9f;border:2px solid var(--oro);border-radius:4px;padding:10px 24px;white-space:nowrap;pointer-events:none;transition:opacity .4s}
+.chispa{position:fixed;width:16px;height:16px;z-index:20;pointer-events:none;background:#ffe9a8;clip-path:polygon(50% 0,61% 39%,100% 50%,61% 61%,50% 100%,39% 61%,0 50%,39% 39%)}
+.luz{position:absolute;left:50%;top:50%;width:240vmax;max-width:none;aspect-ratio:1;border-radius:50%;background:radial-gradient(#fffdf0 25%,#fbe6a6 45%,#fbe6a600 70%);transform:translate(-50%,-50%) scale(0);z-index:8;pointer-events:none;transition:transform 1.3s 1.5s ease-in}
+.abre .solapa{transform:rotateX(180deg);z-index:0}.abre .sello{transform:translate(-50%,-50%) scale(1.7) rotate(25deg);opacity:0;animation:none}.abre .carta{transform:translateY(-62%)}.abre .luz{transform:translate(-50%,-50%) scale(1)}.abre .para,.abre .toca{opacity:0}.abre#abrir{opacity:0;pointer-events:none}
+#abrir button:focus-visible{outline:3px solid #fff;outline-offset:3px}
+@media(prefers-reduced-motion:reduce){*{animation:none!important;transition-duration:.01s!important}}
+</style></head><body class="cerrado">
+<div id="abrir"><div class="friso" id="f1" aria-hidden="true"></div><div class="medio"><div class="cabeza"><div id="medallon"></div><div class="para" id="para"></div></div>
+<button id="sobre" aria-label="Abrir la invitación"><span class="dentro"></span><span class="carta">Mi bautizo</span>
+<span class="bolsa"><svg viewBox="0 0 284 200"><path d="M0 6V194Q0 200 6 200H278Q284 200 284 194V6L142 118Z" fill="#f3e3c1"/><path d="M0 198L112 94Q142 74 172 94L284 198" fill="#f9edd3" stroke="#d3b67f" stroke-width="2"/><path d="M14 199L118 103Q142 87 166 103L270 199" fill="none" stroke="#c8973a" stroke-width="2" stroke-dasharray="9 4 3 4"/></svg></span>
+<span class="solapa"><svg viewBox="0 0 284 200"><path d="M0 4Q0 0 6 0H278Q284 0 284 4L158 112Q142 124 126 112Z" fill="#1f5c7d"/><path d="M16 7H268L154 104Q142 113 130 104Z" fill="none" stroke="#f0d08a" stroke-width="2"/><g fill="#f0d08a"><path d="M142 20l3 9 9 3-9 3-3 9-3-9-9-3 9-3zM88 18l2 6 6 2-6 2-2 6-2-6-6-2 6-2zM196 18l2 6 6 2-6 2-2 6-2-6-6-2 6-2z"/></g></svg></span>
+<span class="sello"><svg viewBox="-50 -50 100 100"><path d="M0-47Q16-50 25-40Q41-36 41-20Q51-6 43 9Q45 27 29 33Q18 47 1 43Q-16 50-27 37Q-43 32-41 14Q-51-2-41-17Q-40-35-24-39Q-14-49 0-47Z" fill="#b57f26"/><circle r="35" fill="#dcae50"/><circle r="30" fill="none" stroke="#8f611a" stroke-width="2"/><path d="M6-24L-13 5H-1L-6 25 14-5H2Z" fill="#8f611a"/></svg></span></button>
+<button class="amigo" id="oso" aria-label="Saludar al osito"><img src="imagenes/osito.webp" alt=""></button><button class="amigo" id="peg" aria-label="Saludar al pegaso"><img src="imagenes/pegaso.webp" alt=""></button></div>
+<div class="friso" id="f2" aria-hidden="true"></div><span class="toca">Toca el sobre para abrir</span><span class="luz"></span></div>
+<main id="m"></main><canvas id="fuegos" aria-hidden="true"></canvas><button id="sonido" aria-label="Pausar música" hidden>❚❚</button>
+<script>
+const $=s=>document.querySelector(s),D=DATOS,q=new URLSearchParams(location.search);
+const esc=s=>String(s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+const invitado=q.get('para')||'',pases=Math.min(12,Math.max(1,parseInt(q.get('pases'))||2)),F=new Date(D.fecha);
+const fechaTxt=F.toLocaleDateString('es-MX',{weekday:'long',day:'numeric',month:'long',year:'numeric'});
+const foto=(n,t,c='')=>`<img class="foto ${c}" src="imagenes/${n}.webp" width="864" height="1152" alt="${t}">`;
+$('#para').innerHTML=invitado?`Para<b>${esc(invitado)}</b>`:`<b>${esc(D.nombre)}</b>te espera`;
+/* ---- Hazañas en siluetas: dibujos originales al estilo de la cerámica griega antigua ---- */
+const N='#1d1512',L='#eba56c';
+const tr=(p,w,c=N)=>`<path d="${p}" fill="none" stroke="${c}" stroke-width="${w}" stroke-linecap="round" stroke-linejoin="round"/>`;
+const mazo=`<g class="mazo"><path d="M-3 8L-9-52Q0-66 10-52L4 8Z" fill="${N}"/><circle cx="-8" cy="-42" r="4" fill="${N}"/><circle cx="9" cy="-34" r="4" fill="${N}"/><path d="M-3-46l3 5M3-30l-4 5M-1-16l3 4" stroke="${L}" stroke-width="1.6"/></g>`;
+const heroe=(x,arma=true)=>`<g transform="translate(${x} 182)">
+<g class="capa"><path d="M-12-138Q-44-112-40-62l8-8 4 12 8-10 6 8Q-6-96-2-134Z" fill="${N}"/>${tr('M-36-64q-14 16-6 34',4)}<path d="M-30-104q-4 18-2 32M-20-106q-3 18 0 34" stroke="${L}" stroke-width="1.4" fill="none"/></g>
+<g class="p1">${tr('M-8-76L-28-42',19)}${tr('M-28-42L-46-6',12)}${tr('M-46-4h13',8)}</g><g class="p2">${tr('M8-76L32-50',19)}${tr('M32-50L30-6',12)}${tr('M30-4h15',8)}</g>
+<path d="M-24-138Q0-146 24-136L14-88H-14Z" fill="${N}"/><path d="M-15-92H15L25-58 14-62 6-55-3-61-12-54-25-60Z" fill="${N}"/><path d="M-14-91H14M-7-86l-5 24M1-86l1 24M8-86l7 22M-14-126q13 9 27 0M0-122v24" stroke="${L}" stroke-width="1.6" fill="none"/>
+${arma?tr('M20-130L44-112',12)+tr('M44-112L64-124',10)+'<g class="brazo">'+tr('M-18-132L-34-154',13)+tr('M-34-154L-22-176',10)+`<g transform="translate(-22 -176) rotate(-38)">${mazo}</g></g>`:tr('M18-130L42-108',12)+tr('M42-108L70-102',10)+tr('M-16-130L10-104',12)+tr('M10-104L58-98',10)}
+<path d="M-6-148h14v14H-6z" fill="${N}"/><path d="M-8-164q12-14 24-2l1 7 6 6-6 3v5l-6 12-9-9q-12-6-10-22Z" fill="${N}"/><path d="M13-172q-16-12-28 2l-8 2 5 6-7 6 7 4-5 8 8 1 0 8 9-4q-5-14 1-23 8-8 18-4Z" fill="${N}"/><circle cx="-7" cy="-173" r="5" fill="${N}"/><path d="M9-157h5M4-146q4 4 9 2M-9-167q-6 9-3 18" stroke="${L}" stroke-width="1.7" fill="none"/></g>`;
+const leonS=x=>`<g transform="translate(${x} 182)">${tr('M68-34Q100-40 92-78',6)}<circle cx="91" cy="-82" r="7" fill="${N}"/><path d="M-22-112Q14-112 44-74Q78-62 74-28Q50-18 34-38Q-6-52-26-84Z" fill="${N}"/>${tr('M60-36L74-18L62-4H50',12)}${tr('M42-40L40-18L28-4H16',12)}${tr('M-10-84L-42-78L-52-88',11)}${tr('M-4-72L-34-54L-48-58',11)}
+<path d="M-24-140l12 4 10-8 5 12 13 1-3 12 9 9-10 7 1 13-12 0-6 11-11-7-12 3-3-12Z" fill="${N}"/><path d="M-20-134q-16-2-22 12l-12 6 5 6 11 1-8 5 5 7q16 2 26-8Z" fill="${N}"/><circle cx="-14" cy="-136" r="6" fill="${N}"/><path d="M-33-120h5M-8-128l9 5M-4-114h10M-9-102l8 7M10-88q14 6 24 20M56-54q8 8 6 18" stroke="${L}" stroke-width="1.7" fill="none"/></g>`;
+const hidra=x=>{const c=[[-52,-150,-20],[-66,-108,-8],[-18,-172,-45],[26,-168,-80],[-58,-64,8]];return `<g transform="translate(${x} 182)">${tr('M24-26Q82-6 88-44Q90-66 72-62',13)}<path d="M-22-4Q-34-52 6-58Q48-56 44-18Q42-2 22-2Z" fill="${N}"/>${c.map(([a,b,r],i)=>`<g class="cuello" style="animation-delay:-${i*.7}s">${tr(`M${6+i*3-6}-44Q${26-i*7} ${b*.62} ${a+14} ${b+6}`,11)}<g transform="translate(${a+12} ${b+4}) rotate(${r})"><path d="M10-8Q-6-14-26-6L-12-1-25 6Q-6 13 10 8Z" fill="${N}"/>${tr('M-16 0h-14l-5-4m5 4l-5 4',1.8,'#8e2a17')}<circle cx="-3" cy="-5" r="2" fill="${L}"/></g></g>`).join('')}<path d="M-16-14q18 8 50 0M-18-28q22 8 58 0M-10-42q18 7 44 0" stroke="${L}" stroke-width="1.7" fill="none"/></g>`};
+const toro=x=>`<g transform="translate(${x} 182)">${tr('M80-86Q104-78 96-44',5)}<path d="M94-46l8 16-14-2z" fill="${N}"/><path d="M-30-98Q-10-124 24-104Q64-106 84-84Q92-56 74-44Q30-34-4-46Q-30-58-30-98Z" fill="${N}"/>${tr('M72-54L84-28L74-4h-8',13)}${tr('M56-46L52-24L60-4h-8',12)}${tr('M2-52L-18-30L-6-12',12)}${tr('M-10-56L-38-40L-34-20',12)}<path d="M-14-108Q-40-104-46-84L-62-58Q-56-46-44-50L-24-66Z" fill="${N}"/>${tr('M-40-92Q-62-92-66-112',6)}${tr('M-34-98Q-46-108-42-124',6)}<path d="M-42-78h6M-56-56l4 1M-14-98q-8 18 2 36M10-98q-6 24 4 44M62-92q-10 18 2 38" stroke="${L}" stroke-width="1.7" fill="none"/></g>`;
+const cerbero=x=>`<g transform="translate(${x} 182)">${tr('M70-70Q96-74 90-102Q88-116 76-112',7)}<path d="M80-118l-16 2 12 9z" fill="${N}"/><path d="M-20-92Q20-90 62-84Q84-74 74-50Q40-40 4-48Q-24-52-20-92Z" fill="${N}"/>${tr('M66-58L78-32L70-4h-10',12)}${tr('M50-52L48-26L56-4h-10',11)}${tr('M0-56L-10-30L-8-4h-10',12)}${tr('M-10-60L-30-36L-30-4h-10',11)}
+${[[-8,-134,20],[-34,-98,2],[-26,-62,-20]].map(([a,b,r])=>`${tr(`M4-74L${a} ${b}`,14)}<g transform="translate(${a} ${b}) rotate(${r})"><path d="M10-10L4-26-4-12Q-20-12-38-5L-20 0-34 7Q-10 14 10 9Z" fill="${N}"/><circle cx="-9" cy="-5" r="2" fill="${L}"/><path d="M5-11q5 10 0 20" stroke="${L}" stroke-width="2" fill="none"/></g>`).join('')}<path d="M22-84q-6 18 2 34M54-80q-8 16 2 26" stroke="${L}" stroke-width="1.7" fill="none"/></g>`;
+const olivo=x=>`<g transform="translate(${x} 182)">${tr('M0 0Q-8-50 4-96',7)}${[[-26,-78],[-28,-112],[28,-92],[24,-126],[0,-140],[-12,-60],[18,-66]].map(([a,b])=>tr(`M2 ${b+24}L${a} ${b}`,3)+[0,1,2].map(i=>`<ellipse cx="${a+(i-1)*10}" cy="${b-(i%2)*9}" rx="9" ry="4" transform="rotate(${i*50-60} ${a+(i-1)*10} ${b-(i%2)*9})" fill="${N}"/>`).join('')).join('')}</g>`;
+const friso=(a,b)=>{const u=`<svg viewBox="0 -52 860 250">${a}${b}<path d="M0 187H860" stroke="${N}" stroke-width="5"/></svg>`;return `<div class="cinta">${u}${u}</div>`};
+$('#f1').innerHTML=friso(`<g class="lucha">${heroe(110)}<g class="bestia">${leonS(255)}</g></g>`+olivo(400),`<g class="lucha">${heroe(530)}<g class="bestia">${hidra(700)}</g></g>`+olivo(806));
+$('#f2').innerHTML=friso(`<g class="lucha">${heroe(110)}<g class="bestia">${toro(256)}</g></g>`+olivo(408),`<g class="lucha">${heroe(530,false)}${tr('M594-82Q622-62 656-90',3)}<g class="bestia">${cerbero(706)}</g></g>`+olivo(806));
+$('.carta').textContent=D.evento;
+const chispas=(x,y)=>{for(let i=0;i<9;i++){const c=document.createElement('i'),a=i*.7;c.className='chispa';c.style.left=x-8+'px';c.style.top=y-8+'px';document.body.append(c);c.animate([{transform:'scale(1)'},{transform:`translate(${Math.cos(a)*75}px,${Math.sin(a)*75}px) rotate(120deg) scale(0)`}],{duration:750,easing:'ease-out'}).onfinish=()=>c.remove()}};
+document.querySelectorAll('.amigo').forEach(b=>b.onclick=()=>{const r=b.getBoundingClientRect();chispas(r.left+r.width/2,r.top+r.height*.3);b.classList.remove('salta');void b.offsetWidth;b.classList.add('salta');setTimeout(()=>b.classList.remove('salta'),720)});
+document.querySelectorAll('.friso').forEach(f=>f.onclick=v=>{chispas(v.clientX,v.clientY);f.classList.add('pega');setTimeout(()=>f.classList.remove('pega'),1000)});
+$('#abrir').onpointermove=v=>{const s=$('#abrir').style;s.setProperty('--px',(v.clientX/innerWidth-.5)*14+'px');s.setProperty('--py',(v.clientY/innerHeight-.5)*10+'px')};
+const aves=x=>[[0,-150],[46,-112],[70,-166]].map(([a,b])=>`<g transform="translate(${x+a} ${182+b})"><path d="M-26 2l14-6q10-6 22 0l18-5-8 10q-14 10-30 5z" fill="${N}"/><path d="M-4-2Q-8-24 12-34Q8-18 14-2zM2 0q10-16 30-18q-12 10-16 20z" fill="${N}"/><path d="M2-6l6-16M10-4l10-8" stroke="${L}" stroke-width="1.5"/></g>`).join('');
+const arco=x=>`<g transform="translate(${x} 84)">${tr('M0-40Q30-18 14 0Q30 18 0 40',5)}${tr('M0-40L-34 0L0 40',1.6)}${tr('M-34 0H34l-7-5m7 5l-7 5',2.6)}</g>`;
+const HAZ=[['El león de Nemea',()=>heroe(110)+'<g class="bestia">'+leonS(255)+'</g>'],['La hidra de Lerna',()=>heroe(100)+'<g class="bestia">'+hidra(262)+'</g>'],['El toro de Creta',()=>heroe(110)+'<g class="bestia">'+toro(256)+'</g>'],['Las aves del Estínfalo',()=>heroe(100,false)+arco(160)+'<g class="bestia">'+aves(238)+'</g>'],['El Cerbero',()=>heroe(96,false)+tr('M156 84Q182 104 214 88',3)+'<g class="bestia">'+cerbero(262)+'</g>']];
+const greca=(y,x1,x2)=>{let p='';for(let x=x1;x+16<=x2;x+=16)p+=`M${x} ${y+12}h12v-10h-9v6h5`;return `<path d="${p}" fill="none" stroke="#f0b070" stroke-width="1.8"/>`};
+const anfora=()=>{const c='M112 78Q104 104 74 122Q34 148 38 204Q44 268 118 326H182Q256 268 262 204Q266 148 226 122Q196 104 188 78Z';return `<svg viewBox="0 0 300 370"><defs><linearGradient id="barro"><stop stop-color="#94391a"/><stop offset=".35" stop-color="#df7a40"/><stop offset=".65" stop-color="#cd6431"/><stop offset="1" stop-color="#823015"/></linearGradient><clipPath id="panza"><path d="${c}"/></clipPath></defs>
+${tr('M110 48Q42 40 48 96Q50 122 66 132',11)}${tr('M190 48Q258 40 252 96Q250 122 234 132',11)}<path d="M98 20H202L194 38Q184 48 188 82H112Q116 48 106 38Z" fill="${N}"/><rect x="92" y="12" width="116" height="13" rx="5" fill="${N}"/>${greca(54,122,180)}
+<path d="${c}" fill="url(#barro)"/><g clip-path="url(#panza)"><path d="M0 118H300v19H0zM0 262H300v19H0z" fill="${N}"/>${greca(120,30,272)}${greca(264,30,272)}<g id="escenaA"></g><path d="M0 326L150 300 300 326z" fill="${N}"/>${Array.from({length:11},(_,i)=>`<path d="M${60+i*18} 326L${69+i*18} 286L${78+i*18} 326z" fill="${N}"/>`).join('')}</g><path d="M118 324H182L190 342H206V356H94V342H110Z" fill="${N}"/></svg>`};
+const medalla=()=>`<span class="medalla"><i class="rayos"></i><svg viewBox="-60 -60 120 120" aria-hidden="true"><circle r="47" fill="#c8973a"/><g class="corona" fill="#f0d08a" stroke="#8f611a" stroke-width=".7">${Array.from({length:26},(_,i)=>`<ellipse cx="0" cy="-50" rx="3.6" ry="9" transform="rotate(${i*360/26}) rotate(52 0 -50)"/>`).join('')}</g></svg><span class="cara"><b>1</b><img src="${esc(D.foto)}" alt="Foto de ${esc(D.nombre)}" onerror="this.remove()"></span></span>`;
+$('#medallon').innerHTML=medalla();
+const pastel=`<svg viewBox="0 0 300 270" aria-hidden="true"><g id="llama"><path d="M150 14Q172 44 150 62Q128 44 150 14Z" fill="#f08a2c"/><path d="M150 32Q160 48 150 58Q140 48 150 32Z" fill="#fff0b0"/></g><g id="humo" fill="none" stroke="#dfe7ea" stroke-width="4" stroke-linecap="round"><path d="M150 58q-12-14 0-26t0-26"/></g><path d="M150 60v12" stroke="#1d1512" stroke-width="3"/><path d="M138 72h16v50h12v10h-34v-10h10V88h-10z" fill="#f0d08a" stroke="#a87a26" stroke-width="2"/><path d="M82 132H218V186H82z" fill="#fffaf0"/><path d="M82 132H218v12q-8 14-17 0q-8 16-17 0q-9 12-17 0q-8 18-17 0q-9 12-17 0q-8 16-17 0q-9 12-17 0q-8 14-17 0z" fill="#c8973a"/><path d="M48 186H252V246H48z" fill="#cd6431"/><path d="M48 186H252v9H48zM48 237H252v9H48z" fill="#1d1512"/>${(()=>{let p='';for(let x=56;x<240;x+=23)p+=`M${x} 228h17v-22H${x+3}v15h8v-8`;return `<path d="${p}" fill="none" stroke="#1d1512" stroke-width="3"/>`})()}<path d="M26 246H274l-12 14H38z" fill="#f0d08a"/></svg>`;
+const mapa=l=>encodeURIComponent(l.nombre+', '+l.direccion),e=esc;
+$('#m').innerHTML=`<div class="friso banda" aria-hidden="true">${friso(HAZ[0][1]()+olivo(400),`<g transform="translate(420 0)">${HAZ[2][1]()}</g>`+olivo(806))}</div><section id="portada" class="noche"><p>Una pequeña leyenda cumple un año</p><h1>${e(D.nombre)}</h1>${D.apellidos?`<p class="ap">${e(D.apellidos)}</p>`:""}<p class="ev">${e(D.evento)}</p><p>${fechaTxt}</p>${medalla()}${foto('templo','Un osito y un pegaso bebé duermen entre nubes frente a un templo griego','cielo')}</section>${D.youtube?'<section id="cancion"><h2>Su canción</h2><div class="video"><div id="yt"></div></div></section>':''}
+<section><h2>Todo héroe necesita a su gente</h2><p>Doce meses de risas, desvelos y primeros pasos. ${e(D.nombre)} ya superó su primera gran hazaña y quiere festejarla contigo.</p></section>
+${D.mama||D.papa?`<section style="padding-top:0"><div class="par">${[['Mamá',D.mama],['Papá',D.papa]].filter(a=>a[1]).map(a=>`<p><small>${a[0]}</small>${e(a[1])}</p>`).join('')}</div></section>`:''}
+${foto('ventana','El osito y el pegaso bebé miran las estrellas desde una ventana redonda')}<section class="noche"><h2>Faltan</h2><div id="cuenta"></div><p>${fechaTxt}</p><p style="margin-top:16px"><button class="btn" id="cal">Guardar en mi calendario</button></p></section><div class="greca"></div>
+<section id="jarron"><h2>Gira el ánfora</h2><p>Los antiguos griegos pintaban ahí las hazañas de Hércules. Tócala para ver la siguiente.</p><button id="anfora" aria-label="Girar el ánfora y ver otra hazaña">${anfora()}</button><p id="hazana" aria-live="polite"></p></section><div class="friso banda" aria-hidden="true">${friso(HAZ[3][1]()+olivo(400),`<g transform="translate(420 0)">${HAZ[0][1]()}</g>`+olivo(806))}</div>
+<section><h2>El camino al templo</h2>${D.lugares.map(l=>`<div class="lugar"><p>${e(l.que)}${l.hora?', '+e(l.hora):''}</p>${l.nombre?`<h3>${e(l.nombre)}</h3><p>${e(l.direccion)}</p><a class="btn" target="_blank" rel="noopener" href="https://www.google.com/maps/search/?api=1&query=${mapa(l)}">Google Maps</a><a class="btn" target="_blank" rel="noopener" href="https://waze.com/ul?q=${mapa(l)}">Waze</a>`:'<h3>Muy pronto te contamos dónde</h3>'}</div>`).join('')}</section>
+${D.lugares.length>1?`<section style="padding-top:0"><h2>Las hazañas del día</h2><ul class="ruta">${D.lugares.map(l=>`<li><b>${e(l.hora)}</b><br>${e(l.que)}</li>`).join('')}</ul></section>`:''}
+<section class="noche" id="deseo"><h2>Su primera velita</h2><p id="deseoTxt">Ayuda a ${e(D.nombre)} a soplar. Toca el pastel.</p><button id="pastel" aria-label="Apagar la velita">${pastel}</button></section>
+<section><h2>Atuendo para el Olimpo</h2><p>${e(D.vestimenta)}</p></section>
+<section><h2>Ofrendas</h2><p>${e(D.regalos)}</p></section><section class="noche" id="album"${D.fotos?'':' hidden'}><h2>El álbum de la leyenda</h2><p>¿Capturaste un momento de la fiesta? Comparte tus fotos y videos para que ${e(D.nombre)} los vea cuando crezca.</p><p style="margin-top:16px"><button class="btn" id="subir">Subir mis fotos</button></p><p id="avisoFotos" role="status"></p></section><div class="friso banda" aria-hidden="true">${friso(HAZ[1][1]()+olivo(405),`<g transform="translate(420 0)">${HAZ[4][1]()}</g>`+olivo(812))}</div>${foto('luna','El osito y el pegaso bebé duermen sobre una luna','suave')}
+<section id="confirma"${D.whatsapp?'':' hidden'}><h2>${invitado?e(invitado)+', ¿vienes?':'¿Vienes?'}</h2><div id="asiste"><button class="btn" aria-pressed="true">Sí, ahí estaré</button><button class="btn" aria-pressed="false">No podré ir</button></div>
+<div id="zona"><label>¿Cuántos lugares?</label><div id="pases">${Array.from({length:pases},(_,i)=>`<button class="btn" aria-pressed="${i==pases-1}">${i+1}</button>`).join('')}</div></div>
+<label for="msj">Un mensaje para ${e(D.nombre)} (opcional)</label><textarea id="msj" maxlength="400"></textarea><button class="btn fuerte" id="ok">Confirmar por WhatsApp</button><p id="aviso" role="status"></p></section><div class="greca"></div>
+<section class="noche"><h1>${e(D.nombre)}</h1><p>Gracias por ser parte de su leyenda</p></section><div class="friso banda" aria-hidden="true">${friso(HAZ[3][1]()+olivo(400),`<g transform="translate(420 0)">${HAZ[1][1]()}</g>`+olivo(812))}</div>`;
+const elige=(id,f)=>$(id).onclick=v=>{const b=v.target.closest('button');if(!b)return;$(id).querySelectorAll('button').forEach(x=>x.setAttribute('aria-pressed',x==b));f&&f([...$(id).children].indexOf(b))};
+let va=true;elige('#asiste',i=>{va=!i;$('#zona').hidden=!va});elige('#pases');
+$('#ok').onclick=()=>{if(!D.whatsapp){$('#aviso').textContent='Falta poner el número de WhatsApp en los datos de la invitación.';return}
+const n=$('#pases [aria-pressed=true]').textContent,m=$('#msj').value.trim();
+fiesta(5);open(`https://wa.me/${D.whatsapp}?text=`+encodeURIComponent(`${invitado?'Soy '+invitado+'. ':''}${va?`Confirmo asistencia: ${n} lugar(es).`:'No podré asistir.'}${m?' '+m:''}`),'_blank')};
+$('#subir').onclick=()=>{if(/^https:\/\//.test(D.fotos))open(D.fotos,'_blank','noopener');else $('#avisoFotos').textContent='Falta poner el enlace del álbum en los datos de la invitación.'};
+/* ---- Fuegos artificiales ---- */
+const lienzo=$('#fuegos'),pin=lienzo.getContext('2d'),calma=matchMedia('(prefers-reduced-motion:reduce)').matches;let part=[],corre=false,antes=0;
+const mide=()=>{const r=Math.min(2,devicePixelRatio||1);lienzo.width=innerWidth*r;lienzo.height=innerHeight*r;pin.setTransform(r,0,0,r,0,0)};mide();addEventListener('resize',mide);
+const estalla=(x,y)=>{if(calma)return;const cs=[['#ffe08a','#d99a2b'],['#ff9a62','#c8502a'],['#9fd8f2','#1f7ba6'],['#fff3c9','#c8973a']][Math.random()*4|0];for(let i=0;i<54&&part.length<420;i++){const a=i/54*6.283,v=(i%3+1.6)*48*(.85+Math.random()*.3);part.push({x,y,vx:Math.cos(a)*v,vy:Math.sin(a)*v,t:0,d:1.1+Math.random()*.6,c:cs[i%2]})}if(!corre){corre=true;antes=performance.now();requestAnimationFrame(cuadro)}};
+const cuadro=n=>{const dt=Math.min(.04,(n-antes)/1000);antes=n;pin.clearRect(0,0,innerWidth,innerHeight);part=part.filter(p=>(p.t+=dt)<p.d);pin.lineCap='round';part.forEach(p=>{p.vx*=1-1.5*dt;p.vy=p.vy*(1-1.5*dt)+75*dt;p.x+=p.vx*dt;p.y+=p.vy*dt;pin.globalAlpha=1-p.t/p.d;pin.strokeStyle=p.c;pin.lineWidth=2.6;pin.beginPath();pin.moveTo(p.x,p.y);pin.lineTo(p.x-p.vx*.07,p.y-p.vy*.07);pin.stroke()});pin.globalAlpha=1;if(part.length)requestAnimationFrame(cuadro);else corre=false};
+const fiesta=(n=5)=>{const l=Math.min(innerWidth,480),x0=(innerWidth-l)/2;for(let i=0;i<n;i++)setTimeout(()=>estalla(x0+l*(.15+Math.random()*.7),innerHeight*(.12+Math.random()*.4)),i*330)};
+$('#pastel').onclick=()=>{const p=$('#pastel').classList.toggle('apagada');$('#deseoTxt').textContent=p?'¡Deseo concedido! Toca otra vez para encenderla.':'Ayuda a '+D.nombre+' a soplar. Toca el pastel.';if(p)fiesta(7)};
+/* ---- Ánfora ---- */
+let cual=0;const pinta=()=>{$('#escenaA').innerHTML=`<g transform="translate(36 145) scale(.62)">${HAZ[cual][1]()}</g>`;$('#hazana').textContent=HAZ[cual][0]};pinta();
+let gira=false;$('#anfora').onclick=async v=>{if(gira)return;gira=true;const g=$('#escenaA'),r=$('#anfora').getBoundingClientRect(),o={duration:calma?1:320,easing:'ease-in',fill:'forwards'};
+await g.animate([{transform:'translateX(0)'},{transform:'translateX(-260px)'}],o).finished;cual=(cual+1)%HAZ.length;pinta();const b=g.animate([{transform:'translateX(260px)'},{transform:'translateX(0)'}],{...o,easing:'ease-out'});await b.finished;g.getAnimations().forEach(a=>a.cancel());estalla(r.left+r.width*.2,r.top+30);estalla(r.left+r.width*.8,r.top+30);gira=false};
+document.querySelectorAll('.banda').forEach(f=>f.onclick=v=>{estalla(v.clientX,v.clientY);f.classList.add('pega');setTimeout(()=>f.classList.remove('pega'),1000)});
+document.querySelectorAll('.noche').forEach(s=>s.addEventListener('click',v=>{if(!v.target.closest('button,a'))estalla(v.clientX,v.clientY)}));
+const ojo=new IntersectionObserver(l=>l.forEach(x=>x.target.classList.toggle('quieta',!x.isIntersecting)));document.querySelectorAll('.banda').forEach(b=>ojo.observe(b));
+const una=new IntersectionObserver(l=>l.forEach(x=>{if(x.isIntersecting&&!$('#abrir')){una.unobserve(x.target);fiesta(4)}}),{threshold:.6});una.observe($('#cuenta'));una.observe($('#m').lastElementChild.previousElementSibling);
+const tic=()=>{const s=Math.max(0,Math.floor((F-Date.now())/1000));$('#cuenta').innerHTML=[[s/86400,'días'],[s/3600%24,'horas'],[s/60%60,'min'],[s%60,'seg']].map(a=>`<div><b>${Math.floor(a[0])}</b>${a[1]}</div>`).join('')};tic();setInterval(tic,1000);
+$('#cal').onclick=()=>{const z=d=>d.toISOString().replace(/[-:]|\.\d+/g,''),t=s=>String(s).replace(/[\\,;]/g,'\\$&'),l=D.lugares[0];
+const a=document.createElement('a');a.href=URL.createObjectURL(new Blob([['BEGIN:VCALENDAR','VERSION:2.0','PRODID:-//Invitacion//ES','BEGIN:VEVENT','UID:heroe-'+z(F),'DTSTAMP:'+z(new Date()),...(l.hora?['DTSTART:'+z(F),'DTEND:'+z(new Date(+F+216e5))]:['DTSTART;VALUE=DATE:'+D.fecha.slice(0,10).replace(/-/g,'')]),'SUMMARY:'+t(D.evento+': '+D.nombre),'LOCATION:'+t([l.nombre,l.direccion].filter(Boolean).join(', ')),'END:VEVENT','END:VCALENDAR'].join('\r\n')],{type:'text/calendar'}));a.download='invitacion.ics';a.click()};
+/* ---- Música: 1) tu archivo, 2) reproductor de YouTube, 3) arpa original ---- */
+const au=new Audio(D.musica);au.loop=true;au.preload='auto';let ctx,reloj,espera,modo='',suena=false,sinArchivo=false,yt,ytListo=false;
+au.addEventListener('error',()=>sinArchivo=true);
+if(D.youtube&&location.protocol.startsWith('http')){
+window.onYouTubeIframeAPIReady=()=>{yt=new YT.Player('yt',{videoId:D.youtube,playerVars:{playsinline:1,rel:0,origin:location.origin},events:{
+onReady:()=>ytListo=true,
+onError:()=>{ytListo=false;if(suena&&modo=='youtube')arpa()},
+onStateChange:s=>{if(s.data==1){clearTimeout(espera);clearInterval(reloj);au.pause();modo='youtube';suena=true;boton()}else if(s.data==2&&modo=='youtube'){suena=false;boton()}else if(s.data==0&&modo=='youtube'&&suena)yt.playVideo()}}})};
+const g=document.createElement('script');g.src='https://www.youtube.com/iframe_api';document.head.append(g)}else if(D.youtube)$('#cancion').innerHTML='<h2>Su canción</h2><a class="btn" target="_blank" rel="noopener" href="https://www.youtube.com/watch?v='+encodeURIComponent(D.youtube)+'">Escuchar en YouTube</a>';
+const nota=()=>{const g=[0,2,4,7,9,12,14,16],f=196*2**(g[Math.random()*8|0]/12);[1,2].forEach(k=>{const o=ctx.createOscillator(),v=ctx.createGain();o.type='triangle';o.frequency.value=f*k;v.gain.setValueAtTime(.09/k/k,ctx.currentTime);v.gain.exponentialRampToValueAtTime(.0005,ctx.currentTime+2.2);o.connect(v).connect(ctx.destination);o.start();o.stop(ctx.currentTime+2.3)})};
+const arpa=()=>{modo='arpa';ctx.resume();clearInterval(reloj);nota();reloj=setInterval(nota,480)};
+const boton=()=>{$('#sonido').textContent=suena?'❚❚':'▶';$('#sonido').setAttribute('aria-label',suena?'Pausar música':'Reproducir música')};
+const alterna=()=>{if(ytListo){modo='youtube';yt.playVideo();clearTimeout(espera);espera=setTimeout(()=>{if(suena&&yt.getPlayerState()!=1&&yt.getPlayerState()!=3)arpa()},5000)}else arpa()};
+const toca=()=>{suena=true;boton();if(sinArchivo)return alterna();au.play().then(()=>{modo='archivo';const c=$('#cancion');if(c)c.hidden=true}).catch(()=>{if(suena)alterna()})};
+const pausa=()=>{suena=false;clearTimeout(espera);au.pause();clearInterval(reloj);if(ytListo)yt.pauseVideo();boton()};
+$('#sonido').onclick=()=>suena?pausa():toca();
+$('#sobre').onclick=()=>{if(ctx)return;ctx=new(window.AudioContext||webkitAudioContext)();toca();$('#abrir').classList.add('abre');$('#sonido').hidden=false;setTimeout(()=>{document.body.classList.remove('cerrado');$('#abrir').remove();fiesta(6)},3200)};
+</script></body></html>
